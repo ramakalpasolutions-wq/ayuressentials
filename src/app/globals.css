@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #E8B412;
+  --gold-light: #F4CC35;
+  --forest: #4A7C59;
+  --cream: #FAF6F0;
+  --dark: #0A0A0A;
+  --bark: #8B6F47;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  background-color: var(--dark);
+  color: #F0EBE1;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #E8B412, #4A7C59);
+  border-radius: 3px;
+}
+
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 99999;
+  transition: transform 0.1s ease;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(232, 180, 18, 0.6);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 99998;
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.cursor-ring.hovering {
+  width: 56px; height: 56px;
+  border-color: var(--gold);
+  background: rgba(232, 180, 18, 0.08);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-gold {
+  background: rgba(232, 180, 18, 0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(232, 180, 18, 0.15);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.galaxy-bg {
+  background: #080808;
+  position: relative;
+  overflow: hidden;
+}
+
+.galaxy-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 30%, rgba(74, 124, 89, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 15%, rgba(232, 180, 18, 0.10) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 90%, rgba(120, 80, 40, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 60%, rgba(100, 60, 160, 0.06) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-gold { box-shadow: 0 0 30px rgba(232, 180, 18, 0.4), 0 0 60px rgba(232, 180, 18, 0.15); }
+.glow-green { box-shadow: 0 0 30px rgba(74, 124, 89, 0.4), 0 0 60px rgba(74, 124, 89, 0.15); }
+.text-glow-gold { text-shadow: 0 0 30px rgba(232, 180, 18, 0.5), 0 0 60px rgba(232, 180, 18, 0.2); }
+
+.gradient-text {
+  background: linear-gradient(135deg, #E8B412 0%, #F4CC35 40%, #E8A020 70%, #D4A020 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-green {
+  background: linear-gradient(135deg, #4A7C59 0%, #22c55e 50%, #4A7C59 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-shimmer { position: relative; overflow: hidden; }
+.btn-shimmer::after {
+  content: '';
+  position: absolute; top: -50%; left: -100%;
+  width: 60%; height: 200%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+.btn-shimmer:hover::after { left: 150%; }
+
+.section-pad { padding: 5rem 0; }
+@media (min-width: 1024px) { .section-pad { padding: 7rem 0; } }
+
+.product-card {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 30px rgba(232,180,18,0.1);
+}
+
+.input-dark {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #F0EBE1;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.input-dark:focus {
+  outline: none;
+  border-color: rgba(232, 180, 18, 0.5);
+  box-shadow: 0 0 0 3px rgba(232, 180, 18, 0.1);
+}
+.input-dark::placeholder { color: rgba(240, 235, 225, 0.35); }
+
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
